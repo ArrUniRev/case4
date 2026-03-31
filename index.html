@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Моя библиотека</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <h1 class="site-title">Моя библиотека</h1>
+    </div>
+
+    <div class="header-right">
+      <span id="currentUserDisplay" class="current-user" style="display: none;"></span>
+
+      <a id="loginLink" href="login.html" class="login-link">Войти</a>
+
+      <button id="adminLoginBtn" class="logout-button">
+        Админ
+      </button>
+
+      <button id="addBookBtn" class="logout-button" style="display: none;">
+        Добавить книгу
+      </button>
+
+      <button id="logoutBtn" class="logout-button" style="display: none;">
+        Выйти
+      </button>
+    </div>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Поиск по названию, автору или описанию..."
+      />
+
+      <select id="categoryFilter" class="control-select">
+        <option value="all">Все категории</option>
+        <option value="антиутопия">Антиутопия</option>
+        <option value="философия">Философия</option>
+        <option value="драма">Драма</option>
+        <option value="классика">Классика</option>
+        <option value="уют">Уют</option>
+      </select>
+
+      <select id="sortSelect" class="control-select">
+        <option value="default">Сортировка</option>
+        <option value="year-asc">По году ↑</option>
+        <option value="year-desc">По году ↓</option>
+        <option value="author-asc">По автору А–Я</option>
+        <option value="author-desc">По автору Я–А</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div id="booksContainer" class="container"></div>
+
+    <div id="emptyMessage" class="empty-message" style="display: none;">
+      Ничего не найдено.
+    </div>
+  </main>
+
+  <div id="bookModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="modal-close" type="button">×</button>
+      <h2 id="modalTitle" class="modal-title">Добавить книгу</h2>
+
+      <form id="bookForm" class="book-form">
+        <input type="hidden" id="bookId" />
+
+        <input type="text" id="bookTitle" class="auth-input" placeholder="Название" required />
+        <input type="text" id="bookAuthor" class="auth-input" placeholder="Автор" required />
+        <input type="number" id="bookYear" class="auth-input" placeholder="Год" required />
+        <input type="text" id="bookCategory" class="auth-input" placeholder="Категория" required />
+        <input type="text" id="bookImage" class="auth-input" placeholder="Путь к обложке, например images/1984.png" required />
+        <textarea id="bookDesc" class="auth-input auth-textarea" placeholder="Описание" required></textarea>
+        <input type="number" id="bookPrice" class="auth-input" placeholder="Цена покупки" required />
+        <input type="number" id="bookRentPrice" class="auth-input" placeholder="Цена аренды в день" required />
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="bookSaleAvailable" checked />
+          Доступна для покупки
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="bookRentAvailable" checked />
+          Доступна для аренды
+        </label>
+
+        <button type="submit" class="auth-button">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/books.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

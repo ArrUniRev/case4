@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вход в библиотеку</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <h1 class="auth-title">Вход в библиотеку</h1>
+      <p class="auth-subtitle">
+        Войди в аккаунт, чтобы добавлять книги в избранное, арендовать и покупать их.
+      </p>
+
+      <form id="authForm" class="auth-form">
+        <input
+          type="text"
+          id="username"
+          class="auth-input"
+          placeholder="Логин"
+          required
+        />
+
+        <input
+          type="password"
+          id="password"
+          class="auth-input"
+          placeholder="Пароль"
+          required
+        />
+
+        <button type="submit" class="auth-button">
+          Войти
+        </button>
+      </form>
+
+      <button id="registerBtn" class="auth-button auth-button-secondary" type="button">
+        Зарегистрироваться
+      </button>
+
+      <p id="authMessage" class="auth-message"></p>
+
+      <a href="index.html" class="auth-link">Вернуться в библиотеку</a>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
